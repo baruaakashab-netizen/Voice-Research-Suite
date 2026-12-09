@@ -4,3 +4,5 @@ __pycache__/
 private/
 *.wav
 .ipynb_checkpoints/
+showcase/data.js
+showcase/pupil-*.csv
