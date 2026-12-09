@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' version '8.13.2' }
+android {
+    namespace 'org.voicepractice.suite'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'org.voicepractice.suite'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.2.0'
+    }
+    sourceSets.main.assets.srcDirs = ['../../mobile']
+    androidResources { ignoreAssetsPattern '*.test.mjs' }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.14.0' }
