@@ -1,0 +1,1 @@
+{"name":"Voice Research Suite","image":"mcr.microsoft.com/devcontainers/python:1-3.12-bookworm","postCreateCommand":"python -m pip install -r requirements.txt","postStartCommand":"nohup python -m uvicorn app:app --host 0.0.0.0 --port 8000 >/tmp/voice-suite.log 2>&1 &","forwardPorts":[8000],"portsAttributes":{"8000":{"label":"Voice Research Suite","onAutoForward":"openPreview"}}}
