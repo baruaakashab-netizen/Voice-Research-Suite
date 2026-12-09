@@ -18,8 +18,8 @@ def decode(data):
     if sr<1000 or sr>192000: raise ValueError("Unsupported sample rate.")
     if x.dtype.kind in 'iu':
         info=np.iinfo(x.dtype)
-        x=x.astype(float)/max(abs(info.min),info.max)
-        if info.min==0: x=x*2-1
+        scale = float(2 ** (info.bits - 1))
+        x = (x.astype(float) - (scale if info.min == 0 else 0)) / scale
     x=np.asarray(x,dtype=float)
     if x.ndim==2: x=x.mean(axis=1)
     if not np.isfinite(x).all() or len(x)<sr//4 or len(x)>sr*60:
@@ -83,11 +83,13 @@ def predict(m,x):
 def evaluate(rows,name):
     X=np.array([r['features'] for r in rows]); y=np.array([r['label'] for r in rows]); groups=np.array([r['session'] for r in rows])
     if len(set(groups))<2: raise ValueError('Need separate recording sessions.')
-    actual=[]; predicted=[]; lat=[]
+    actual=[]; predicted=[]; lat=[]; accepted=[]
     for tr,te in LeaveOneGroupOut().split(X,y,groups):
         if len(set(y[tr]))!=len(set(y)): raise ValueError('Every class must occur in multiple sessions.')
         m=model(name).fit(X[tr],y[tr])
         for i in te:
-            p=predict(m,X[i]); actual.append(y[i]); predicted.append(p['raw_label']); lat.append(p['latency_ms'])
+            p=predict(m,X[i]); actual.append(y[i]); predicted.append(p['raw_label']); lat.append(p['latency_ms']); accepted.append(p['label'] != 'uncertain')
     labels=sorted(set(y))
-    return dict(balanced_accuracy=balanced_accuracy_score(actual,predicted),report=classification_report(actual,predicted,output_dict=True,zero_division=0),labels=labels,confusion=confusion_matrix(actual,predicted,labels=labels).tolist(),mean_classifier_latency_ms=float(np.mean(lat)),sessions=len(set(groups)))
+    keep = np.asarray(accepted, dtype=bool)
+    correct = np.asarray(actual) == np.asarray(predicted)
+    return dict(coverage=float(keep.mean()), uncertain_count=int((~keep).sum()), accepted_accuracy=float(correct[keep].mean()) if keep.any() else None, balanced_accuracy=balanced_accuracy_score(actual,predicted),report=classification_report(actual,predicted,output_dict=True,zero_division=0),labels=labels,confusion=confusion_matrix(actual,predicted,labels=labels).tolist(),mean_classifier_latency_ms=float(np.mean(lat)),sessions=len(set(groups)))
