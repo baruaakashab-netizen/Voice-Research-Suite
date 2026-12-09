@@ -1,6 +1,14 @@
 # Voice Research Suite
 Independent portfolio prototype by Akash Barua (AUST EEE), developed with AI coding assistance. Not affiliated with Georgia State University or Georgia Tech. Not a medical device.
 
+## Voice Practice for mobile
+
+[Open the private web edition](https://akash-voice-research-lab.stoutbrine9.chatgpt.site/practice/index.html) or run the Python server and open `/mobile/`. Select **Run example** for an immediate waveform and result. For your own voice, enroll three distinct clips in each of two references, switch to **Compare a new phrase**, and record or import another clip. **Clear session** discards the references.
+
+The mobile companion compares eleven short-time spectral measurements with two reference centroids. It rejects clipped or quiet input and can report **No clear match**. Its thresholds are experimental. It is a separate baseline from the Python classifiers and has no human efficacy results. Browser capture requires HTTPS or localhost and microphone permission. WAV import is available if recording is unavailable.
+
+The [Android build and release notes](android/README.md) cover the packaged offline edition. See [privacy and research scope](docs/mobile-privacy.md). Do not use either edition for diagnosis, treatment decisions, recovery scores, or patient records.
+
 ## Run locally
 Python 3.10–3.12 recommended.
 ```bash
@@ -25,7 +33,7 @@ Open http://127.0.0.1:8000. Use synthetic demo or enroll WAV recordings. Train, 
 `outputs/` contains actual generated synthetic results and automated test log. Synthetic signals are deliberately separable and cannot establish human voice accuracy. Pupil synthetic data has known missing gaps. No clinical data is included.
 
 ## Privacy and boundaries
-The server is single-user, in-memory, localhost only. Restart clears data; delete controls available. Never expose this server publicly with identifiable data. Raw audio and personal information must not be committed. Model scores are uncalibrated. WAV only; continuous overlapping feedback, saved profiles, PWA/offline, advanced embeddings, calibrated CPP, spectrogram UI, trial condition inference, reminders and physiological synchronization remain future work. See docs for design and evaluation.
+The Python server uses isolated in-memory browser sessions and is intended for localhost research use. Restart clears data; delete controls available. Never expose this server publicly with identifiable data. Raw audio and personal information must not be committed. Model scores are uncalibrated. WAV only; continuous overlapping feedback, saved profiles, PWA/offline, advanced embeddings, calibrated CPP, spectrogram UI, trial condition inference, reminders and physiological synchronization remain future work. See docs for design and evaluation.
 
 ## Run it in your browser
 
