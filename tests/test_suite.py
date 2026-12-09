@@ -7,6 +7,15 @@ from pupilsense.core import process
 from demo import voice_demo,pupil_demo
 from app import app
 class Suite(unittest.TestCase):
+    def test_unsigned_pcm_silence(self):
+        b=io.BytesIO(); wavfile.write(b,16000,np.full(16000,128,dtype=np.uint8)); x,_=decode(b.getvalue()); self.assertTrue(np.all(x==0))
+    def test_coach_example(self):
+        c=TestClient(app); c.post('/demo'); c.post('/train')
+        try:
+            clip=c.get('/example.wav'); self.assertEqual(clip.status_code,200)
+            result=c.post('/analyze',files={'file':('clip.wav',clip.content)}).json()
+            self.assertEqual(result['prediction']['label'],'synthetic A')
+        finally: c.delete('/all')
     def test_audio(self):
         b=io.BytesIO();t=np.arange(32000)/16000;wavfile.write(b,16000,(10000*np.sin(2*np.pi*150*t)).astype(np.int16))
         x,s=decode(b.getvalue());v,q=features(x,s);self.assertTrue(np.isfinite(v).all());self.assertEqual(q['duration'],2)
