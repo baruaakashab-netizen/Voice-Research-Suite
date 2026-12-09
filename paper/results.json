@@ -1,0 +1,222 @@
+{
+  "models": {
+    "svm": {
+      "coverage": 1.0,
+      "uncertain_count": 0,
+      "accepted_accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "report": {
+        "synthetic A": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "synthetic B": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        }
+      },
+      "labels": [
+        "synthetic A",
+        "synthetic B"
+      ],
+      "confusion": [
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "mean_classifier_latency_ms": 0.3189102000002701,
+      "sessions": 5
+    },
+    "logistic": {
+      "coverage": 1.0,
+      "uncertain_count": 0,
+      "accepted_accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "report": {
+        "synthetic A": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "synthetic B": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        }
+      },
+      "labels": [
+        "synthetic A",
+        "synthetic B"
+      ],
+      "confusion": [
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "mean_classifier_latency_ms": 0.24879320001976643,
+      "sessions": 5
+    },
+    "forest": {
+      "coverage": 1.0,
+      "uncertain_count": 0,
+      "accepted_accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "report": {
+        "synthetic A": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "synthetic B": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        }
+      },
+      "labels": [
+        "synthetic A",
+        "synthetic B"
+      ],
+      "confusion": [
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "mean_classifier_latency_ms": 7.016403033306536,
+      "sessions": 5
+    },
+    "prototype": {
+      "coverage": 1.0,
+      "uncertain_count": 0,
+      "accepted_accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "report": {
+        "synthetic A": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "synthetic B": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        }
+      },
+      "labels": [
+        "synthetic A",
+        "synthetic B"
+      ],
+      "confusion": [
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "mean_classifier_latency_ms": 2.458035433316278,
+      "sessions": 5
+    }
+  },
+  "shuffled_svm": {
+    "repetitions": 100,
+    "mean": 0.48,
+    "range": [
+      0.13333333333333333,
+      0.7333333333333333
+    ]
+  },
+  "pupil": {
+    "0": {
+      "flagged": 137,
+      "missing": 137
+    },
+    "0.35": {
+      "flagged": 137,
+      "missing": 106
+    },
+    "1.5": {
+      "flagged": 137,
+      "missing": 0
+    }
+  }
+}
