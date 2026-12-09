@@ -15,6 +15,19 @@ def safe(fn):
     except (ValueError,KeyError,TypeError,OverflowError,EOFError) as e:raise HTTPException(400,str(e))
 @app.get('/',response_class=HTMLResponse)
 def home():return (ROOT/'static/index.html').read_text()
+@app.get('/example.wav')
+def example_clip():
+    """Independent synthetic A test clip for a microphone-free walkthrough."""
+    import numpy as np
+    from scipy.io import wavfile
+    t = np.arange(32000) / 16000
+    rng = np.random.default_rng(4200)
+    f = 140 + rng.uniform(-10, 10)
+    x = .2*np.sin(2*np.pi*f*t) + .12*np.sin(6*np.pi*f*t) + rng.normal(0,.015,len(t))
+    buf = io.BytesIO()
+    wavfile.write(buf, 16000, np.rint(x*32767).astype(np.int16))
+    return Response(buf.getvalue(), media_type="audio/wav")
+
 @app.get('/samples')
 def samples():return [{k:v for k,v in r.items() if k!='features'} for r in rows]
 @app.post('/enroll')
